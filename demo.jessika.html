@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entretien Signature Maison</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #faf7f2;
+            --warm-white: #f5f0e8;
+            --rose-gold: #b8896a;
+            --rose-gold-light: #d4a882;
+            --rose-gold-dark: #8a6049;
+            --text-dark: #3a2e28;
+            --text-mid: #7a6658;
+            --text-light: #b0998a;
+            --border: #e8ddd3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 60px;
+            background: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .nav-brand .top {
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+        }
+
+        .nav-brand .script {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text-dark);
+            letter-spacing: 0.02em;
+        }
+
+        .nav-brand .bottom {
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            font-size: 9px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-top: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 36px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            transition: color 0.2s;
+        }
+
+        nav ul a:hover {
+            color: var(--rose-gold);
+        }
+
+        .nav-cta {
+            background: var(--rose-gold);
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 2px;
+            letter-spacing: 0.12em !important;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--rose-gold-dark) !important;
+            color: white !important;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-top: 88px;
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            filter: brightness(0.95);
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 60%, var(--cream) 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 72px 80px 56px;
+            position: relative;
+        }
+
+        .hero-content::before {
+            content: '✦';
+            position: absolute;
+            top: 100px;
+            right: 60px;
+            font-size: 14px;
+            color: var(--rose-gold-light);
+            opacity: 0.5;
+        }
+
+        .hero-tag {
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--rose-gold);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 58px;
+            line-height: 1.1;
+            color: var(--text-dark);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--rose-gold);
+        }
+
+        .hero-desc {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.85;
+            color: var(--text-mid);
+            max-width: 360px;
+            margin-bottom: 44px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--rose-gold);
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--rose-gold-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            color: var(--rose-gold);
+            border-color: var(--rose-gold);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 300;
+            color: var(--rose-gold);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* ── SERVICES ── */
+        .services {
+            padding: 120px 60px;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .section-tag {
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 44px;
+            color: var(--text-dark);
+            line-height: 1.15;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--rose-gold);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 48px 40px;
+            background: var(--cream);
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .service-card:hover {
+            background: var(--warm-white);
+        }
+
+        .service-icon {
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--text-mid);
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 40px;
+            width: 0;
+            height: 1px;
+            background: var(--rose-gold);
+            transition: width 0.3s;
+        }
+
+        .service-card:hover::after {
+            width: calc(100% - 80px);
+        }
+
+        /* ── GALLERY ── */
+        .gallery {
+            padding: 120px 60px;
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 260px 260px;
+            gap: 4px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            background: var(--warm-white);
+        }
+
+        .gallery-item:first-child {
+            grid-row: 1 / 3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(0.96) saturate(0.9);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(58, 46, 40, 0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+        }
+
+        .gallery-label span {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        /* placeholder tiles when no real photos */
+        .tile {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tile-icon {
+            font-size: 32px;
+            opacity: 0.3;
+        }
+
+        .tile-text {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials {
+            padding: 120px 60px;
+            background: var(--text-dark);
+        }
+
+        .testimonials .section-tag {
+            color: var(--rose-gold-light);
+        }
+
+        .testimonials .section-title {
+            color: var(--warm-white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 80px;
+            line-height: 0.6;
+            color: var(--rose-gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 32px;
+            left: 32px;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.65;
+            color: rgba(245, 240, 232, 0.85);
+            margin-bottom: 24px;
+            padding-top: 20px;
+        }
+
+        .testimonial-author {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--rose-gold-light);
+        }
+
+        .stars {
+            color: var(--rose-gold-light);
+            font-size: 13px;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        /* ── CONTACT ── */
+        .contact {
+            padding: 120px 60px;
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 44px;
+            line-height: 1.15;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+        }
+
+        .contact-info h2 em {
+            font-style: italic;
+            color: var(--rose-gold);
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.85;
+            color: var(--text-mid);
+            margin-bottom: 40px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .contact-detail-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .contact-detail-text {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text-mid);
+        }
+
+        .contact-detail-text strong {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-top: 8px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-mid);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 12px 16px;
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+            resize: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--rose-gold);
+        }
+
+        .form-group textarea {
+            height: 110px;
+        }
+
+        .form-submit {
+            background: var(--rose-gold);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            align-self: flex-start;
+        }
+
+        .form-submit:hover {
+            background: var(--rose-gold-dark);
+            transform: translateY(-1px);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--cream);
+            border-top: 1px solid var(--border);
+            padding: 40px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand .script {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            font-weight: 300;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-phone {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--rose-gold);
+            letter-spacing: 0.05em;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.1s;
+        }
+
+        .hero h1 {
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.2s;
+        }
+
+        .hero-desc {
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.3s;
+        }
+
+        .hero-actions {
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.4s;
+        }
+
+        .hero-stats {
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.5s;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 18px 24px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-image {
+                height: 45vw;
+            }
+
+            .hero-image::after {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 48px 24px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .services {
+                padding: 72px 24px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+
+            .gallery {
+                padding: 72px 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:first-child {
+                grid-row: auto;
+            }
+
+            .testimonials {
+                padding: 72px 24px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+                padding: 72px 24px;
+                gap: 40px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-brand">
+            <span class="top">Entretien</span>
+            <span class="script">Signature</span>
+            <span class="bottom">Maison</span>
+        </div>
+        <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-image">
+            <img src="https://www.realsimple.com/thmb/BOWojqvfJKA-EpzNKQHILYovrsI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/cleaning-bathroom-2000-6792ac91b5264fb2ae6014b370416bff.jpg"
+                alt="Salle de bain propre et élégante" />
+        </div>
+        <div class="hero-content">
+            <div class="hero-tag">Ménage résidentiel &amp; commercial</div>
+            <h1>Un intérieur<br><em>impeccable,</em><br>sans effort.</h1>
+            <p class="hero-desc">
+                Basée à Montréal, Entretien Signature Maison offre un service de ménage soigné et professionnel, adapté
+                à votre rythme de vie.
+                Chaque visite, le même souci du détail.
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary">Demander un service</a>
+                <a href="#services" class="btn-secondary">Voir nos services</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Clients satisfaits</div>
+                </div>
+                <div>
+                    <div class="stat-num">2</div>
+                    <div class="stat-label">Disponibilités / jour</div>
+                </div>
+                <div>
+                    <div class="stat-num">5★</div>
+                    <div class="stat-label">Réputation locale</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-tag">Ce que nous offrons</div>
+            <h2 class="section-title">Des services taillés<br>pour votre <em>quotidien</em></h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🏠</span>
+                <h3>Ménage régulier</h3>
+                <p>Entretien hebdomadaire ou bimensuel de votre domicile. Cuisine, salles de bain, planchers,
+                    dépoussiérage — tout est pris en charge avec soin.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">✨</span>
+                <h3>Grand ménage</h3>
+                <p>Un nettoyage en profondeur de A à Z. Idéal pour un changement de saison, une occasion spéciale ou
+                    simplement quand vous voulez repartir à neuf.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📦</span>
+                <h3>Ménage de déménagement</h3>
+                <p>Fin ou début de bail, on s'occupe de tout. Un logement propre à remettre — ou à recevoir — dans les
+                    meilleures conditions.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🏢</span>
+                <h3>Commercial</h3>
+                <p>Bureaux, locaux commerciaux, espaces partagés. Un environnement de travail propre pour une équipe
+                    productive.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🌿</span>
+                <h3>Produits respectueux</h3>
+                <p>Utilisation de produits sans danger pour votre famille et vos animaux. Propreté sans compromis sur
+                    votre bien-être.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📅</span>
+                <h3>Flexibilité</h3>
+                <p>Créneaux matin et soir disponibles, du lundi au samedi. On s'adapte à votre horaire, pas l'inverse.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="galerie">
+        <div class="section-header">
+            <div class="section-tag">Avant &amp; Après</div>
+            <h2 class="section-title">Le résultat<br>parle de lui-<em>même</em></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://www.realsimple.com/thmb/BOWojqvfJKA-EpzNKQHILYovrsI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/cleaning-bathroom-2000-6792ac91b5264fb2ae6014b370416bff.jpg"
+                    alt="Salle de bain après ménage" />
+                <div class="gallery-label"><span>Salle de bain — Après</span></div>
+            </div>
+            <div class="gallery-item">
+                <div class="tile">
+                    <div class="tile-icon">🍽️</div>
+                    <div class="tile-text">Cuisine — Après</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="tile">
+                    <div class="tile-icon">🛋️</div>
+                    <div class="tile-text">Salon — Après</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="tile">
+                    <div class="tile-icon">🛏️</div>
+                    <div class="tile-text">Chambre — Après</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="tile">
+                    <div class="tile-icon">🪟</div>
+                    <div class="tile-text">Espace commun — Après</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="avis">
+        <div class="section-header">
+            <div class="section-tag">Ce qu'ils disent</div>
+            <h2 class="section-title" style="color:var(--warm-white);">Des clients qui font<br>confiance depuis le
+                <em>premier jour</em>
+            </h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">Jessika est sérieuse, ponctuelle et le résultat est toujours impeccable. Je
+                    ne changerais pour rien au monde.</p>
+                <div class="testimonial-author">Marie-Claire B. — Cliente régulière</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">Service irréprochable du début à la fin. Mon appartement n'a jamais été
+                    aussi propre. Je recommande à 100%.</p>
+                <div class="testimonial-author">Stéphanie L. — Grand ménage</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">Rapide, efficace et discrète. Exactement ce que je cherchais pour mon
+                    bureau. Je suis client depuis 8 mois.</p>
+                <div class="testimonial-author">David R. — Commercial</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background:white; padding: 120px 60px;">
+        <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;">
+            <div class="contact-info">
+                <h2>Prête à avoir<br>une maison <em>impeccable?</em></h2>
+                <p>Envoyez-nous un message et on vous répond dans les plus brefs délais. Deux créneaux disponibles par
+                    jour — matin et soir.</p>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">📞</div>
+                    <div class="contact-detail-text">
+                        <strong>Téléphone</strong>
+                        438-483-8675
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">📘</div>
+                    <div class="contact-detail-text">
+                        <strong>Facebook</strong>
+                        Entretien Signature Maison
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">📍</div>
+                    <div class="contact-detail-text">
+                        <strong>Zone desservie</strong>
+                        Montréal et environs
+                    </div>
+                </div>
+            </div>
+            <div>
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Prénom</label>
+                            <input type="text" placeholder="Marie" />
+                        </div>
+                        <div class="form-group">
+                            <label>Nom</label>
+                            <input type="text" placeholder="Tremblay" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" placeholder="514-000-0000" />
+                    </div>
+                    <div class="form-group">
+                        <label>Type de service</label>
+                        <select>
+                            <option value="">Sélectionner...</option>
+                            <option>Ménage régulier</option>
+                            <option>Grand ménage</option>
+                            <option>Ménage de déménagement</option>
+                            <option>Commercial</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Décrivez brièvement votre besoin..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">
+            <span class="script">Signature Maison</span>
+        </div>
+        <div class="footer-copy">© 2025 Entretien Signature Maison — Tous droits réservés</div>
+        <div class="footer-phone">438-483-8675</div>
+    </footer>
+
+</body>
+
+</html>
